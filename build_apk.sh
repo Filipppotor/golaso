@@ -8,4 +8,4 @@ aapt package -f -M android/AndroidManifest.xml -S android/res -A android/assets 
 (cd $O/dex && aapt add ../u.apk classes.dex)
 zipalign -f -p 4 $O/u.apk $O/a.apk
 [ -f golaso.jks ] || keytool -genkeypair -keystore golaso.jks -storepass golaso320 -alias g -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Golaso"
-apksigner sign --ks golaso.jks --ks-pass pass:golaso320 --min-sdk-version 21 --out Golaso-1.3.apk $O/a.apk
+apksigner sign --ks golaso.jks --ks-pass pass:golaso320 --min-sdk-version 21 --out Golaso-1.4.apk $O/a.apk

@@ -50,7 +50,7 @@ function fkGo() { mode = 'fk'; start(TEAMS[cfg.me], TEAMS[(cfg.me + 7) % 24], { 
 function fkSet() { const L = RUN.lvl, d = 18 + L * .62, a = Math.sin(L * 2.4) * Math.min(.75, .2 + L * .04); M.inNet = 0; M.teams[0].dir = 1; M.teams[1].dir = -1; M.teams[0].ch = 0; M.next = { type: 'free', team: 0, x: HL - Math.cos(a) * d, y: Math.sin(a) * d, nowall: L % 4 === 0 }; setupDead(); M.banner = null; banner('ШТРАФНОЙ ' + (L + 1) + ' ИЗ 20', 1.2); RUN.wait = 0; M.cam.x = M.b.x + 6; M.cam.y = M.b.y * .6; }
 function fgGo() { mode = 'fg'; let o; do o = Math.floor(rnd(24)); while (o === cfg.me); start(TEAMS[cfg.me], TEAMS[o], { len: 1e6, run: { k: 'fg', t: 0 } }); }
 // ---------- тренировка и обучение ----------
-const TUT = [['Беги стиком', 'run', 120], ['Стик до упора: ускорься', 'spr', 90], ['ПАС партнёру', 'pass', 3], ['ХОД: пас на рывок', 'thru', 3], ['НАВЕС: держи и отпусти', 'lob', 2], ['УДАР: забей гол', 'goal', 1], ['ПАС: смени игрока', 'sw', 3], ['Отбери мяч', 'win', 1], ['УДАР без мяча: подкат', 'slide', 2]];
+const TUT = [['Беги стиком', 'run', 120], ['Стик до упора: ускорься', 'spr', 90], ['ПАС партнёру', 'pass', 3], ['ХОД: пас на рывок', 'thru', 3], ['НАВЕС: держи и отпусти', 'lob', 2], ['УДАР: забей гол', 'goal', 1], ['ПАС: смени игрока', 'sw', 3], ['ОТБОР: держи и забери мяч', 'win', 1], ['УДАР без мяча: подкат', 'slide', 2]];
 function trGo(tut) { mode = tut ? 'tut' : 'tr'; start(TEAMS[cfg.me], TEAMS[(cfg.me + 5) % 24], { len: 1e6, diff: 0, run: { k: 'tr', tut, n: 0, ev: {} } }); foes(false); M.first = 0; M.clock = 0; kickoff(0); M.banner = null; }
 function foes(on) { M.noFoe = !on; for (const p of M.teams[1].P) if (p.role !== 'GK') { p.out = !on; if (on) { p.x = p.hx * M.teams[1].dir * 40; p.y = p.hy * 28; } } }
 

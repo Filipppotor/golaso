@@ -27,7 +27,7 @@ const NET_FX = ['dust', 'turf', 'splash', 'shake', 'netHit', 'scorePop'];
 for (const k of NET_FX) { const f = FX[k]; FX[k] = (...a) => { if (NET.role === 'host' && online() && NET.fx.length < 24) NET.fx.push([k, ...a.filter(v => typeof v === 'number').map(r2)]); f(...a); }; }
 const netSound = (n, v) => { if (NET.role === 'host' && online() && n !== 'ui' && NET.ev.length < 16) NET.ev.push([n, r2(v)]); };
 // ввод гостя для шага симуляции; нажатия отдаются один раз
-function netInput(first) { const q = NET.rem, j = NET.remJ, h = q.h | 0; const I = { x: q.x, y: q.y, sprint: q.sprint, pass: first && j.pass, thru: first && j.thru, thruHold: h & 4, shotPress: first && j.shot, shotDown: h & 1, shotUp: first && j.shotUp, lobDown: h & 2, lobUp: first && j.lobUp }; if (first) NET.remJ = {}; return I; }
+function netInput(first) { const q = NET.rem, j = NET.remJ, h = q.h | 0; const I = { x: q.x, y: q.y, sprint: q.sprint, pass: first && j.pass, thru: first && j.thru, thruHold: h & 4, tkl: h & 8, shotPress: first && j.shot, shotDown: h & 1, shotUp: first && j.shotUp, lobDown: h & 2, lobUp: first && j.lobUp }; if (first) NET.remJ = {}; return I; }
 const plain = v => v === undefined ? null : v;
 function netPack() { const R0 = M.state === 'replay' && M.rp ? M.rp.d[Math.min(M.rp.d.length - 1, Math.floor(M.rp.f))] : snapshot(), G = M.teams[1], pi = p => p ? p.t * 11 + p.i : -1, d = M.dead, c = M.card, S = M.shootout;
   const o = { k: 's', b: R0.b.map(r2), c: R0.c.map(r2), P: R0.P.map(q => [pi(q[0]), r2(q[1]), r2(q[2]), q[3], q[4], r2(q[5]), r2(q[6] || 0)]), st: M.state, t: r2(M.st), cl: r2(M.clock), h: M.half, inj: M.inj, sc: M.score, own: pi(M.owner), hold: M.owner && M.owner.hold ? 1 : 0, ct: [pi(M.teams[0].ctrl), pi(G.ctrl)], ch: r2(G.ch || 0), sa: G.ctrl ? r2(G.ctrl.sta) : 1, l: r2(G.cl || 0), d: d ? [d.type, d.team] : null, n: M.inNet || 0, bn: M.banner ? [M.banner.t, r2(M.banner.a), M.banner.d] : null, cd: c ? [pi(c.p), c.red ? 1 : 0] : null, so: S ? [S.n, S.r] : null, ex: r2(M.excite), rf: M.rp ? r2(M.rp.f / M.rp.d.length) : 0, gl: M.goals.length };
@@ -42,7 +42,7 @@ function netTick(dt) { // раз в кадр, пока идёт матч
   if (!online()) return; if (performance.now() - NET.lastIn > 9000) return netClose('Соперник пропал со связи'); NET.tSend -= dt;
   if (NET.role === 'host') { if (NET.tSend <= 0) { NET.tSend = 1 / 30; netSend(netPack()); } return; }
   for (const k of ['pass', 'thru', 'shot', 'shotUp', 'lobUp']) if (just[k]) (NET.out = NET.out || {})[k] = 1; const skip = tap || just.ok || just.pass || just.shot; if (skip) NET.skip = 1;
-  if (NET.tSend <= 0) { NET.tSend = 1 / 30; const I = paused ? { x: 0, y: 0 } : readInput(false), o = { k: 'in', x: r2(I.x), y: r2(I.y), s: I.sprint ? 1 : 0, h: paused ? 0 : (keys.shot ? 1 : 0) | (keys.lob ? 2 : 0) | (keys.thru ? 4 : 0) }; if (NET.out && !paused) o.j = Object.keys(NET.out); if (NET.skip) o.skip = 1; NET.out = null; NET.skip = 0; netSend(o); } }
+  if (NET.tSend <= 0) { NET.tSend = 1 / 30; const I = paused ? { x: 0, y: 0 } : readInput(false), o = { k: 'in', x: r2(I.x), y: r2(I.y), s: I.sprint ? 1 : 0, h: paused ? 0 : (keys.shot ? 1 : 0) | (keys.lob ? 2 : 0) | (keys.thru ? 4 : 0) | (keys.tkl ? 8 : 0) }; if (NET.out && !paused) o.j = Object.keys(NET.out); if (NET.skip) o.skip = 1; NET.out = null; NET.skip = 0; netSend(o); } }
 // ---------- экран «С другом» ----------
 const SITE = window.SITE_URL || '';
 function net() {
