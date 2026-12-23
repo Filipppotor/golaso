@@ -1,0 +1,14 @@
+name: Приветственное окно бота
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Описание, команды и кнопка «Играть»
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          SITE_URL: https://filipppotor.github.io/golaso/
+        run: python3 bot/bot.py --setup
