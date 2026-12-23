@@ -1,0 +1,4 @@
+goal_white = cyl(0.07,2.44,segs=12,at=[(0,3.66,1.22),(0,-3.66,1.22)]) | add(cyl(0.07,7.32,segs=12,axis=y,at=(0,0,2.44))) | mat("goal_white", color=(1,1,1), roughness=0.5)
+stanch_p = tube([(0,3.66,2.44),(1,3.66,2.44),(2,3.66,0)], r=0.04) | mat("stanch", color=(0.75,0.75,0.75), roughness=0.5)
+stanch_m = tube([(0,-3.66,2.44),(1,-3.66,2.44),(2,-3.66,0)], r=0.04) | mat("stanch", color=(0.75,0.75,0.75), roughness=0.5)
+ground_bar = tube([(2,-3.66,0),(2,3.66,0)], r=0.04) | mat("stanch", color=(0.75,0.75,0.75), roughness=0.5)

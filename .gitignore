@@ -1,0 +1,9 @@
+node_modules/
+out/
+dist/
+*.jks
+*.idsig
+/Golaso-*.apk
+android/assets/index.html
+bot/file_ids.json
+.env
