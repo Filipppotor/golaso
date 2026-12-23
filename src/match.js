@@ -181,12 +181,14 @@ function human(T, I) {
   else if (p.stun > 0 || p.act && p.act.n === 'slide') return;
   if (!set) { if (mv) { const n = Math.max(1, hyp(I.x, I.y)); p.dx = I.x / n; p.dy = I.y / n; p.spr = I.sprint ? 1 : 0; ev(p.spr ? 'spr' : 'run'); if (p.spr) ev('run'); } else { p.dx = p.dy = 0; }
     if (!M.owner && M.recv === p) { const q = intercept(p, 6.6), a = Math.atan2(q[1] - p.y, q[0] - p.x); if (!mv || angD(a, Math.atan2(I.y, I.x)) < 1.2) go(p, q[0], q[1], 1, .15); } }
+  if (!I.lobDown && !I.lobUp) T.noL = 0; if (!I.shotDown && !I.shotUp) T.noS = 0; // кнопка, зажатая без мяча, не бьёт после отбора
+  if (!own && !M.owner && M.recv !== p && I.tkl && !set) { const q = intercept(p, 6.8); go(p, q[0], q[1], 1, .1); }
   if (own || M.recv === p || (!M.owner && hyp(p.x - M.b.x, p.y - M.b.y) < 5)) {
     const fire = (k, pw) => { ev(k); if (own) { if (k === 'shot' && M.state === 'set' && ['throw', 'goal', 'kick'].includes(M.dead.type)) k = 'lob'; k === 'shot' ? (M.state === 'set' && hyp(T.dir * HL - M.b.x, M.b.y) < 34 ? doFree(p, pw, aimY()) : doShot(p, pw, aimY())) : pass(p, k, I.x, I.y, pw); } else T.buf = { k, p: pw, ax: I.x, ayy: I.y, ay: aimY(), t: .7 }; };
     if (I.pass) return fire('pass', .4); if (I.thru) return fire('thru', .4);
-    if (I.shotDown) T.ch = Math.min(1, (T.ch || 0) + DT / 1.05); if (I.shotUp) { const c = T.ch || .1; T.ch = 0; return fire('shot', c); }
-    if (I.lobDown) T.cl = Math.min(1, (T.cl || 0) + DT / .8); if (I.lobUp) { const c = T.cl || .1; T.cl = 0; return fire('lob', c); }
-  } else { T.ch = T.cl = 0; if (I.tkl && !set && !p.act) { T.tk = 1; const o = M.owner; if (o && o.t !== T.i && !o.hold) { const k = hyp(p.x - o.x, p.y - o.y); go(p, M.b.x + o.vx * k * .07, M.b.y + o.vy * k * .07, 1, .05); } else if (!o) { const q = intercept(p, 6.8); go(p, q[0], q[1], 1, .1); } } if (I.pass) { autoCtrl(T.i); ev('sw'); } if (I.shotPress) ev('slide'), slide(p, mv ? Math.atan2(I.y, I.x) : p.face); T.kout = !!I.thruHold; if (I.lobDown) { const q = T.P.filter(q => q !== p && !q.out && q.role !== 'GK' && !q.stun).sort((a, c) => hyp(a.x - M.b.x, a.y - M.b.y) - hyp(c.x - M.b.x, c.y - M.b.y))[0]; if (q) go(q, M.b.x, M.b.y, 1, .1); } }
+    if (I.shotDown && !T.noS) T.ch = Math.min(1, (T.ch || 0) + DT / 1.05); if (I.shotUp && !T.noS) { const c = T.ch || .1; T.ch = 0; return fire('shot', c); }
+    if (I.lobDown && !T.noL) T.cl = Math.min(1, (T.cl || 0) + DT / .8); if (I.lobUp && !T.noL) { const c = T.cl || .1; T.cl = 0; return fire('lob', c); }
+  } else { T.ch = T.cl = 0; T.noS = I.shotDown ? 1 : 0; T.noL = I.lobDown ? 1 : 0; if (I.tkl && !set && !p.act) { T.tk = 1; const o = M.owner; if (o && o.t !== T.i && !o.hold) { const k = hyp(p.x - o.x, p.y - o.y); go(p, M.b.x + o.vx * k * .07, M.b.y + o.vy * k * .07, 1, .05); } else if (!o) { const q = intercept(p, 6.8); go(p, q[0], q[1], 1, .1); } } if (I.sw) { autoCtrl(T.i); ev('sw'); } if (I.shotPress) ev('slide'), slide(p, mv ? Math.atan2(I.y, I.x) : p.face); T.kout = !!I.thruHold; if (I.press) { const q = T.P.filter(q => q !== p && !q.out && q.role !== 'GK' && !q.stun).sort((a, c) => hyp(a.x - M.b.x, a.y - M.b.y) - hyp(c.x - M.b.x, c.y - M.b.y))[0]; if (q) go(q, M.b.x, M.b.y, 1, .1); } }
 }
 // ---------- физика ----------
 function movePlayers() {
